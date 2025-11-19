@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Resep Nusantara</title>
+
+  <style>
+    /* Reset & base */
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background-color: #FFC8C5;
+      color: #333;
+    }
+    
+    .resep-section p {
+  text-align: center;
+  margin-top: -10px;
+}
+    
+    header {
+      background-color: #f0625d;
+      color: white;
+      padding: 14px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.15);
+      user-select: none;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    header .logo {
+      font-size: 24px;
+      font-weight: bold;
+    }
+
+    main {
+      max-width: 1100px;
+      margin: 30px auto 80px;
+      padding: 0 20px;
+    }
+
+    h2 {
+      text-align: center;
+      font-weight: 700;
+      font-size: 28px;
+      margin-bottom: 35px;
+      user-select: none;
+    }
+
+    .recipe-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 24px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.07);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card img {
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+      border-radius: 8px;
+      margin-bottom: 12px;
+    }
+
+    .card h3 {
+      margin: 0 0 8px 0;
+      color: #444;
+      font-size: 20px;
+    }
+    .card p.category {
+      margin: 0 0 15px 0;
+      font-style: italic;
+      color: #666;
+      font-size: 14px;
+    }
+
+    .btn-detail {
+      background-color: #f0625d;
+      color: white;
+      font-weight: 600;
+      padding: 10px 18px;
+      border-radius: 6px;
+      border: none;
+      width: fit-content;
+      cursor: pointer;
+    }
+
+    .recipe-detail {
+      background: white;
+      margin-top: 30px;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.05);
+      display: none;
+    }
+
+    .recipe-detail.active {
+      display: block;
+      animation: fadeIn 0.4s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .recipe-detail img {
+      width: 100%;
+      max-width: 400px;
+      display: block;
+      margin: 0 auto 20px;
+      border-radius: 12px;
+    }
+
+    footer {
+      background-color: #F0625D;
+      padding: 15px;
+      text-align: center;
+      color: white;
+    }
+
+
+    @media (max-width: 600px) {
+      header {
+        flex-direction: column;
+        gap: 10px;
+        padding: 15px;
+      }
+      h2 {
+        font-size: 22px;
+      }
+      .recipe-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+	.about {
+	  max-width: 1200px;
+      margin: 2rem auto;
+      padding: 2rem 1rem;
+      background-color: white;
+      border-radius: 8px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      text-align: center;
+    }
+	 /* CSS tambahan untuk #about */
+    #about h2 {
+      text-align: center;
+    }
+
+    #about ol {
+      list-style-position: inside;
+      padding-left: 0;
+      width: 50%;
+      margin: 0 auto;
+      text-align: justify;
+    }
+
+    @media (max-width: 480px) {
+
+      body {
+        font-size: 14px;
+      }
+
+      main {
+        margin: 10px auto 40px;
+        padding: 0 12px;
+      }
+
+      .card img {
+        height: 120px;
+      }
+
+      .recipe-detail {
+        padding: 18px !important;
+      }
+
+      .recipe-detail img {
+        max-width: 100%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">Resep Nusantara</div>
+</header>
+
+<section class="resep-section">
+  <h2>Selamat Datang di Dunia Kuliner!</h2>
+  <p>Temukan berbagai resep masakan khas Nusantara</p>
+</section>
+
+<br>
+<main>
+  <h2>Kategori Resep</h2>
+
+  <div class="recipe-grid">
+    <!-- Nasi Goreng -->
+    <div class="card">
+      <img src="https://ik.imagekit.io/dcjlghyytp1/https://sayurbox-blog-stage.s3.amazonaws.com/uploads/2020/07/fried-2509089_1920.jpg?tr=f-auto" alt="Nasi Goreng"/>
+      <h3>Nasi Goreng</h3>
+      <p class="category">Kategori: Sarapan</p>
+      <button class="btn-detail" data-target="nasi-goreng-detail">Lihat Resep Lengkap</button>
+    </div>
+
+    <!-- Rendang -->
+    <div class="card">
+      <img src="https://images.tokopedia.net/img/JFrBQq/2024/3/15/889c4e43-54ae-4080-a5fb-2e2b049864e5.jpg"  alt="Rendang" />
+      <h3>Rendang Daging</h3>
+      <p class="category">Kategori: Makan Siang</p>
+      <button class="btn-detail" data-target="rendang-detail">Lihat Resep Lengkap</button>
+    </div>
+
+    <!-- Sate Ayam -->
+    <div class="card">
+      <img src="https://www.dapurkobe.co.id/wp-content/uploads/sate-ayam.jpg" alt="Sate Ayam" />
+      <h3>Sate Ayam</h3>
+      <p class="category">Kategori: Makan Malam</p>
+      <button class="btn-detail" data-target="sate-ayam-detail">Lihat Resep Lengkap</button>
+    </div>
+
+    <!-- Soto Ayam -->
+    <div class="card">
+      <img src="https://o-cdf.oramiland.com/unsafe/cnc-magazine.oramiland.com/parenting/original_images/soto_ayam_bumbu_kuning.jpg" alt="Soto Ayam" />
+      <h3>Soto Ayam</h3>
+      <p class="category">Kategori: Makan Siang</p>
+      <button class="btn-detail" data-target="soto-ayam-detail">Lihat Resep Lengkap</button>
+    </div>
+	
+	<!-- Sate Lilit -->
+    <div class="card">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/6/6d/Sate_lilit.jpg" alt="Sate Lilit" />
+      <h3>Sate Lilit</h3>
+      <p class="category">Kategori: Makan Siang</p>
+      <button class="btn-detail" data-target="sate-lilit-detail">Lihat Resep Lengkap</button>
+    </div>
+	
+	 <!-- Papeda Kuah Kuning -->
+    <div class="card">
+      <img src="https://assets.promediateknologi.id/crop/149x106:1125x630/750x500/webp/photo/p1/649/2023/10/23/resep-papeda-ikan-kuah-kuning-2154861385.jpg" alt="Papeda Kuah Kuning" />
+      <h3>Papeda Kuah Kuning</h3>
+      <p class="category">Kategori: Makan Siang</p>
+      <button class="btn-detail" data-target="Papeda-Kuah-Kuning-detail">Lihat Resep Lengkap</button>
+    </div>
+  </div>
+
+  <!-- ========================== -->
+  <!--        RESEP LENGKAP       -->
+  <!-- ========================== -->
+
+  <!-- Nasi Goreng -->
+  <section id="nasi-goreng-detail" class="recipe-detail">
+    <h2>Nasi Goreng</h2>
+    <img src="https://ik.imagekit.io/dcjlghyytp1/https://sayurbox-blog-stage.s3.amazonaws.com/uploads/2020/07/fried-2509089_1920.jpg?tr=f-auto" alt="Nasi Goreng"/>
+    <h3>Bahan</h3>
+    <ol>
+      <li>2 piring nasi putih</li>
+      <li>2 butir telur</li>
+      <li>3 siung bawang merah, iris tipis</li>
+      <li>2 siung bawang putih, cincang</li>
+      <li>1 buah cabai merah, iris</li>
+      <li>2 sdm kecap manis</li>
+      <li>Garam dan merica secukupnya</li>
+      <li>Minyak goreng secukupnya</li>
+    </ol>
+    <h3>Alat</h3>
+    <ol>
+      <li>Wajan</li>
+      <li>Spatula</li>
+      <li>Piring saji</li>
+    </ol>
+    <h3>Cara Membuat</h3>
+    <ol>
+      <li>Panaskan minyak di wajan, tumis bawang merah dan bawang putih hingga harum.</li>
+      <li>Masukkan telur, aduk hingga matang.</li>
+      <li>Tambahkan nasi, cabai, kecap manis, garam, dan merica. Aduk rata hingga nasi panas.</li>
+      <li>Angat dan sajikan.</li>
+    </ol>
+    <button class="close-btn">Tutup Resep</button>
+  </section>
+
+  <!-- Rendang -->
+  <section id="rendang-detail" class="recipe-detail">
+    <h2>Rendang</h2>
+    <img src="https://images.tokopedia.net/img/JFrBQq/2024/3/15/889c4e43-54ae-4080-a5fb-2e2b049864e5.jpg" alt="Rendang" />
+    <h3>Bahan</h3>
+    <ol>
+      <li>500g daging sapi, potong dadu</li>
+      <li>2 liter santan kelapa</li>
+      <li>5 lembar daun jeruk</li>
+      <li>3 batang serai, memarkan</li>
+      <li>2 cm lengkuas, memarkan</li>
+      <li>5 siung bawang merah</li>
+      <li>3 siung bawang putih</li>
+      <li>3 buah cabai merah</li>
+      <li>1 sdt ketumbar</li>
+      <li>Garam secukupnya</li>
+    </ol>
+    <h3>Alat</h3>
+    <ol>
+      <li>Panci besar</li>
+      <li>Blender</li>
+      <li>Spatula kayu</li>
+    </ol>
+    <h3>Cara Membuat</h3>
+    <ol>
+      <li>Blender bawang merah, bawang putih, cabai, dan ketumbar hingga halus.</li>
+      <li>Panaskan santan, masukkan bumbu halus, daun jeruk, serai, dan lengkuas.</li>
+      <li>Masukkan daging, masak kecil hingga santan mengering dan daging empuk.</li>
+      <li>Tambahkan garam dan masak sampai rendang coklat & berminyak.</li>
+    </ol>
+    <button class="close-btn">Tutup Resep</button>
+  </section>
+
+  <!-- Sate Ayam -->
+  <section id="sate-ayam-detail" class="recipe-detail">
+    <h2>Sate Ayam</h2>
+    <img src="sateayam.jpg" alt="Sate Ayam" />
+    <h3>Bahan</h3>
+    <ol>
+      <li>500g daging ayam, potong kecil</li>
+      <li>2 sdm kecap manis</li>
+      <li>1 sdm minyak goreng</li>
+      <li>1 sdt ketumbar bubuk</li>
+      <li>Garam secukupnya</li>
+      <li>Tusuk sate secukupnya</li>
+      <li>Bumbu kacang: kacang tanah, bawang putih, cabai</li>
+    </ol>
+    <h3>Alat</h3>
+    <ol>
+      <li>Tusuk sate</li>
+      <li>Grill atau panggangan</li>
+      <li>Blender</li>
+      <li>Mangkuk</li>
+    </ol>
+    <h3>Cara Membuat</h3>
+    <ol>
+      <li>Campur ayam dengan kecap, minyak, ketumbar, garam. Diamkan 30 menit.</li>
+      <li>Tusuk sate lalu panggang hingga kecoklatan.</li>
+      <li>Buat bumbu kacang dengan blender kacang + bawang + cabai + air.</li>
+    </ol>
+    <button class="close-btn">Tutup Resep</button>
+  </section>
+
+  <!-- Soto Ayam -->
+  <section id="soto-ayam-detail" class="recipe-detail">
+    <h2>Soto Ayam</h2>
+    <img src="https://o-cdf.oramiland.com/unsafe/cnc-magazine.oramiland.com/parenting/original_images/soto_ayam_bumbu_kuning.jpg" alt="Soto Ayam" />
+    <h3>Bahan</h3>
+    <ol>
+      <li>700g ayam</li>
+      <li>1,5 liter air</li>
+      <li>1 batang serai</li>
+      <li>2 lembar daun salam</li>
+      <li>Garam & gula</li>
+      <li>Bawang putih, bawang merah, kemiri, kunyit, jahe, merica</li>
+      <li>Bihun, tauge, telur rebus, bawang goreng</li>
+      <li>Sambal, kecap, jeruk nipis</li>
+    </ol>
+
+    <h3>Alat</h3>
+    <ol>
+      <li>Panci</li>
+      <li>Wajan</li>
+      <li>Pisau, talenan</li>
+      <li>Sutil</li>
+      <li>Mangkuk</li>
+    </ol>
+
+    <h3>Cara Membuat</h3>
+    <ol>
+      <li>Rebus ayam hingga empuk, suwir.</li>
+      <li>Saring kaldu.</li>
+      <li>Tumis bumbu halus + serai + daun salam.</li>
+      <li>Masukkan bumbu ke kaldu.</li>
+      <li>Masukkan ayam suwir.</li>
+      <li>Sajikan dengan bihun, telur, bawang goreng, sambal, jeruk.</li>
+    </ol>
+    <button class="close-btn">Tutup Resep</button>
+  </section>
+  
+  <section id="sate-lilit-detail" class="recipe-detail">
+    <h2>Sate Lilit</h2>
+    <img src="https://upload.wikimedia.org/wikipedia/commons/6/6d/Sate_lilit.jpg" alt="Sate Lilit" />
+	<!-- bahan, alat, cara membuat -->
+    <h3>Bahan</h3>
+    <ol>
+      <li>500g daging ayam giling</li>
+      <li>1/2 buah kelapa parut</li>
+      <li>50 gr gula merah</li>
+      <li>1 butir telur</li>
+      <li>Garam secukupnnya</li>
+      <li>Gula secukupnya</li>
+      <li>Penyedap secukupnya</li>
+      <li>2 sdm tepung tapioka</li>
+      <li>1 batang serai (untuk aroma, opsional)</li>
+      <li>5 siung bawang merah</li>
+      <li>3 siung bawang putih</li>
+      <li>3 butir kemiri</li>
+	  <li>1 sdt ketumbar</li>
+      <li>1 ruas kunyit</li>
+      <li>1 ruas jahe</li>
+      <li>1 batang jahe (ambil putihnya)</li>
+      <li>Cabai merah secukupnya</li>
+    </ol>
+    <h3>Alat</h3>
+    <ol>
+      <li>Pisau dan talenan</li>
+      <li>Blender</li>
+      <li>Mangkok</li>
+      <li>Sendok/spatula</li>
+	  <li>Grill pan</li>
+	  <li>Kuas kecil</li>
+	  <li>Kompor</li>
+    </ol>
+    <h3>Cara Membuat</h3>
+    <ol>
+      <li>Campur daging ayam yang sudah dihaluskan, kelapa parut, telur, dan tepung tapioka dalam wadah besar</li>
+	  <li>Tumis bumbu halus hingga harum dan matang.</li>
+	  <li>Campurkan bumbu ke adonan, aduk hingga tercampur rata dan kalis. Bila terlalu lembek, tambahkan sedikit tapioka.</li>
+	  <li>Siapkan tusukan, biasanya menggunakan batang serai, kalau tidak ada bisa pakai tusukan sate kayu.</li>
+	  <li>Bentuk sate lilit, lalu ambil sedikit adonan, lilitkan di batang serai/tusukan sampai menempel rapi.</li>
+	  <li>Panggang atau bakar, bakar di atas teflon atau panggangan sambil dibolak-balik hingga kecokelatan dan matang.</li>
+	  <li>Sajikan, nikmati sate lilit dengan sambal matah atau nasi hangat.</li>
+    </ol>
+    <button class="close-btn">Tutup Resep</button>
+  </section>
+  
+  <section id="Papeda-Kuah-Kuning-detail" class="recipe-detail">
+    <h2>Papeda Kuah Kuning</h2>
+    <img src="https://assets.promediateknologi.id/crop/149x106:1125x630/750x500/webp/photo/p1/649/2023/10/23/resep-papeda-ikan-kuah-kuning-2154861385.jpg" alt="Papeda Kuah Kuning" />
+	<!-- bahan, alat, cara membuat -->
+    <h3>Bahan Papeda</h3>
+    <ol>
+      <li>200 g tepung sagu</li>
+	  <li>800 ml air panas</li>
+	  <li>500 ml air biasa</li>
+	  <li>Garam</li>
+	  </ol>
+	  
+	  <h3>Bahan Kuah Kuning (Ikan)</h3>
+	  <ol>
+	  <li>500 g ikan tongkol/kakap/ikan kuah kuning lainnya</li>
+	  <li>3 lembar daun jeruk</li>
+	  <li>2 batang serai (geprek)</li>
+	  <li>1 ruas lengkuas (geprek)</li>
+	  <li>1 buah tomat (iris)</li>
+	  <li>Garam, gula, dan kaldu secukupnya</li>
+	  <li>Air secukupnya</li>
+	  <li>6 siung bawang merah</li>
+	  <li>4 siung bawang putih</li>
+	  <li>3 butir kemiri</li>
+	  <li>1 ruas kunyit</li>
+	  <li>1 ruas jahe</li>
+	  </ol>
+
+    <h3>Cara Membuat</h3>
+    <ol>
+      <li>Campurkan tepung sagu dan air biasa, aduk sampai larut.
+	  <li>Didihkan air panas.
+	  <li>Tuang air panas ke larutan sagu perlahan sambil diaduk terus sampai mengental.
+	  <li>Aduk terus sampai menjadi papeda yang bening, lengket, dan tidak menggumpal.
+	  <li>Tumis bumbu halus sampai harum dan matang.</li>
+	  <li>Masukkan serai, daun jeruk, dan lengkuas. Aduk lagi.</li>
+	  <li>Tuang air secukupnya, lalu didihkan.</li>
+	  <li>Masukkan ikan, masak sampai ikan matang dan bumbu meresap.</li>
+	  <li>Tambahkan tomat, garam, gula, dan kaldu. Cek rasa.</li>
+	  <li>Masak sampai kuah berubah kuning pekat dan harum.</li>
+	  <li>Ambil papeda dengan cara “diputar” menggunakan sumpit.</li>
+	  <li>Tuang di mangkuk.</li>
+	  <li>Sajikan dengan kuah kuning dan ikan.</li>
+    </ol>
+    <button class="close-btn">Tutup Resep</button>
+  </section>
+
+</main>
+
+<main>
+  <section id="about" class="about">
+            <h2>Website ini dibuat oleh Kelompok 5</h2>
+			<div class="nama-list-container">
+			<ol>
+			<li>Alia Nazeefah Syaharani (07)</li>
+			<li>Azhar Juliansyah (10)</li>
+			<li>Kanaya Aqilla Ranjani (16)</li>
+			<li>Naylu Rizqy (24)</li>
+			<li>Putri Hayfa Kamal (25)</li> 
+			<li>Windu Cahya Wardani (31)</li>
+			</ol>
+			</div>
+        </section>
+</main>
+
+<body>
+<head>
+    <meta charset="UTF-8" />
+    <title>Contoh Tentang Kami & Footer</title>
+    <style>
+        .tentang-kami {
+            background-color: #f0f0f0; /* abu-abu terang */
+            text-align: center;
+            padding: 25px 20px;
+            font-size: 14px;
+            color: #333;
+        }
+        .tentang-kami h2 {
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+        footer {
+            background-color: #F0625D; /* pink soft */
+            text-align: center;
+            color: #ddd;
+            padding: 15px 20px;
+            font-size: 13px;
+        }
+		
+    </style>
+</head>
+<body>
+
+    <footer>
+        <p>© 2025 Resep Nusantara. Dibuat dengan cinta.</p>
+    </footer>
+	<style>
+    .marquee-container {
+        background-color: #f0f0f0;
+        overflow: hidden;
+        white-space: nowrap;
+        box-sizing: border-box;
+        padding: 10px 0;
+    }
+    .marquee-content {
+        display: inline-block;
+        padding-left: 100%;
+        animation: marquee-left 20s linear infinite;
+        font-weight: bold;
+        font-size: 16px;
+        color: #333;
+    }
+    @keyframes marquee-left {
+        0% {
+            transform: translateX(0);
+        }
+        100% {
+            transform: translateX(-100%);
+        }
+    }
+</style>
+
+<marquee behavior="scroll" direction="left" scrollamount="6" style="background-color:#f0f0f0; padding:10px; font-weight:bold; font-size:16px; color:#333;">
+    Selamat datang di Rasa Nusantara! Temukan resep lezat dari berbagai daerah di Nusantara. &nbsp;&nbsp;&nbsp; | &nbsp;&nbsp;&nbsp; 
+    Jangan lewatkan resep favorit minggu ini &nbsp;&nbsp;&nbsp; | &nbsp;&nbsp;&nbsp;
+    Kirimkan resep andalanmu dan bagikan ke pecinta kuliner lainnya! &nbsp;&nbsp;&nbsp; | &nbsp;&nbsp;&nbsp;
+    Ikuti kami di Instagram untuk update resep terbaru! &nbsp;&nbsp;&nbsp; | &nbsp;&nbsp;&nbsp;
+    Masak lebih mudah dan menyenangkan dengan resep lengkap dan langkah yang jelas. &nbsp;&nbsp;&nbsp; | &nbsp;&nbsp;&nbsp;
+    Resep sederhana dan lezat, cocok untuk semua kalangan, dari pemula hingga chef handal. &nbsp;&nbsp;&nbsp; | &nbsp;&nbsp;&nbsp;
+    Promo spesial: Resep-resep praktis untuk sarapan sehat dan makan malam spesial!
+</marquee>
+
+
+<script>
+  const btns = document.querySelectorAll('.btn-detail');
+  const detailSections = document.querySelectorAll('.recipe-detail');
+  const closeBtns = document.querySelectorAll('.close-btn');
+
+  btns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      detailSections.forEach(sec => sec.classList.remove('active'));
+      const target = document.getElementById(btn.dataset.target);
+      if (target) {
+        target.classList.add('active');
+        target.scrollIntoView({ behavior: 'smooth' });
+      }
+    });
+  });
+
+  closeBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      btn.closest('.recipe-detail').classList.remove('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  });
+</script>
+
+</body>
+</html>
